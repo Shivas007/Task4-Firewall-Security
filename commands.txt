@@ -1,1 +1,14 @@
-# commands placeholder
+# Linux UFW Commands
+sudo apt install ufw
+sudo ufw enable
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw deny 23/tcp
+sudo ufw allow from 192.168.1.10 to any port 22
+sudo ufw status verbose
+sudo ufw logging high
+sudo ufw delete deny 23/tcp
+
+# Windows PowerShell Commands
+New-NetFirewallRule -DisplayName "Block Telnet" -Direction Inbound -LocalPort 23 -Protocol TCP -Action Block
+New-NetFirewallRule -DisplayName "Allow SSH Admin" -Direction Inbound -LocalPort 22 -Protocol TCP -RemoteAddress 192.168.1.10 -Action Allow

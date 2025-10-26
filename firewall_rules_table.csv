@@ -1,1 +1,5 @@
 Port,Protocol,Direction,Action,Justification
+22,TCP,Inbound,Allow,SSH for admin access
+23,TCP,Inbound,Deny,Telnet is insecure
+80,TCP,Inbound,Allow,Web server HTTP traffic
+443,TCP,Inbound,Allow,Web server HTTPS traffic
